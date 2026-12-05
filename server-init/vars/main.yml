@@ -1,18 +1,24 @@
 ---
 # Bannière SSH
-ssh_banner_text: |
+ssh_banner_text: | 
   ╔══════════════════════════════════════════════════════════════╗
   ║                                                              ║
-  ║       ██╗    ██╗ █████╗ ██████╗ ███╗   ██╗██╗███╗   ██╗      ║
-  ║       ██║    ██║██╔══██╗██╔══██╗████╗  ██║██║████╗  ██║      ║
-  ║       ██║ █╗ ██║███████║██████╔╝██╔██╗ ██║██║██╔██╗ ██║      ║
-  ║       ██║███╗██║██╔══██║██╔══██╗██║╚██╗██║██║██║╚██╗██║      ║
-  ║       ╚███╔███╔╝██║  ██║██║  ██║██║ ╚████║██║██║ ╚████║      ║
-  ║        ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝╚═╝  ╚═══╝      ║
+  ║              ██╗    ██╗██╗██████╗ ██████╗ ██████╗            ║
+  ║              ██║    ██║██║██╔══██╗╚════██╗██╔══██╗           ║
+  ║              ██║ █╗ ██║██║██████╔╝ █████╔╝██║  ██║           ║
+  ║              ██║███╗██║██║██╔══██╗ ╚═══██╗██║  ██║           ║
+  ║              ╚███╔███╔╝██║██║  ██║██████╔╝██████╔╝           ║
+  ║               ╚══╝╚══╝ ╚═╝╚═╝  ╚═╝╚═════╝ ╚═════╝            ║
   ║                                                              ║
-  ║          Accès restreint aux personnes autorisées            ║
-  ║         Toute connexion non autorisée est interdite          ║
-  ║              et pourra faire l'objet de poursuites           ║
+  ║                     AUTHORIZED USERS ONLY                    ║
+  ║                                                              ║
+  ║         This computer system is for authorized users only.   ║
+  ║    Unauthorized access or attempted access, and any activity ║
+  ║        on this system, may be monitored and may result in    ║
+  ║                prosecution under applicable law.             ║
+  ║                                                              ║
+  ║        If you are not authorized to access this system,      ║
+  ║                        disconnect now.                       ║
   ║                                                              ║
   ╚══════════════════════════════════════════════════════════════╝
 
@@ -23,21 +29,17 @@ common_packages:
   - curl
   - iperf3
   - rsyslog
+  - btop
+  - htop
+  - vim
+  - tree
+  - unzip
+  - net-tools
 
 # Paquets spécifiques Debian
 debian_packages:
-  - net-tools
   - dnsutils
-  - htop
-  - vim
-  - tree
-  - unzip
 
 # Paquets spécifiques AlmaLinux/RHEL
 rhel_packages:
-  - net-tools
   - bind-utils
-  - htop
-  - vim
-  - tree
-  - unzip
