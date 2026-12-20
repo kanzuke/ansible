@@ -1,0 +1,49 @@
+---
+- name: Installation et configuration de l'agent Wazuh
+  hosts: all
+  become: true
+
+  vars_prompt:
+    - name: wazuh_manager_input
+      prompt: "Adresse IP / FQDN du serveur Wazuh"
+      private: false
+      default: "192.168.1.8"
+
+  vars:
+    wazuh_version: "4.14.11-1"
+    rpm_distros:
+      - RedHat
+      - CentOS
+      - AlmaLinux
+      - Fedora
+    deb_distros:
+      - Debian
+      - Ubuntu
+
+  tasks:
+    - name: Installation de l'agent Wazuh (distributions RPM)
+      ansible.builtin.dnf:
+        name: "https://packages.wazuh.com/4.x/yum/wazuh-agent-{{ wazuh_version }}.x86_64.rpm"
+        state: present
+        disable_gpg_check: true
+      environment:
+        WAZUH_MANAGER: "{{ wazuh_manager_input }}"
+      when: ansible_distribution in rpm_distros
+
+    - name: Installation de l'agent Wazuh (distributions Debian)
+      ansible.builtin.apt:
+        deb: "https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_{{ wazuh_version }}_amd64.deb"
+        state: present
+      environment:
+        WAZUH_MANAGER: "{{ wazuh_manager_input }}"
+      when: ansible_distribution in deb_distros
+
+    - name: Rechargement de systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+
+    - name: Activation et démarrage du service wazuh-agent
+      ansible.builtin.systemd:
+        name: wazuh-agent
+        enabled: true
+        state: started

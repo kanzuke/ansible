@@ -271,7 +271,7 @@
           - "🖥  Hostname     : {{ ansible_hostname }}"
           - "🐧  OS           : {{ ansible_distribution }} {{ ansible_distribution_version }}"
           - "📦  Paquets      : installés"
-          - "🔐  Bannière SSH : /etc/ssh/banner"
+          - "🔐  Bannière SSH : /etc/issue"
           - "📋  MOTD         : dynamique activé"
       tags: always
 
