@@ -63,10 +63,20 @@
     # ────────────────────────────────────────────────
     # BLOC : Bannière SSH
     # ────────────────────────────────────────────────
-    - name: "[ SSH ] Déployer la bannière SSH"
+    - name: "[ SSH ] Déployer la bannière dans /etc/issue"
       ansible.builtin.template:
         src: templates/ssh_banner.j2
-        dest: /etc/ssh/banner
+        dest: /etc/issue
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Restart SSH
+      tags: ssh
+    
+    - name: "[ SSH ] Déployer la bannière dans /etc/issue.net"
+      ansible.builtin.template:
+        src: templates/ssh_banner.j2
+        dest: /etc/issue.net
         owner: root
         group: root
         mode: '0644'
@@ -77,7 +87,7 @@
       ansible.builtin.lineinfile:
         path: /etc/ssh/sshd_config
         regexp: '^#?Banner'
-        line: 'Banner /etc/ssh/banner'
+        line: 'Banner /etc/issue'
         state: present
         backup: true
       notify: Restart SSH
@@ -173,7 +183,7 @@
     # ────────────────────────────────────────────────
     # BLOC : Sécurité de base
     # ────────────────────────────────────────────────
-    - name: "[ SECUSECURITYRITE ] Configure SSH timeout (10 min)"
+    - name: "[ SECURITY ] Configure SSH timeout (10 min)"
       ansible.builtin.blockinfile:
         path: /etc/ssh/sshd_config
         marker: "# {mark} ANSIBLE MANAGED - TIMEOUT"
@@ -205,7 +215,7 @@
       ansible.builtin.lineinfile:
         path: /etc/ssh/sshd_config
         regexp: '^#?X11Forwarding'
-        line: 'X11Forwarding
+        line: 'X11Forwarding no'
         state: present
       notify: Restart SSH
       tags: security
@@ -218,6 +228,28 @@
         state: present
       notify: Restart SSH
       tags: security
+    
+    - name: "[ SECURITY ] Disable TCP KeepAlive"
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?TCPKeepAlive'
+        line: 'TCPKeepAlive no'
+        state: present
+      notify: Restart SSH
+      tags: security
+
+    
+    - name: "[ SECURITY ] Disable agent forwarding"
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?AllowAgentForwarding'
+        line: 'AllowAgentForwarding no'
+        state: present
+      notify: Restart SSH
+      tags: security
+
+
+
 
 
 

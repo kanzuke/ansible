@@ -36,6 +36,7 @@ common_packages:
   - unzip
   - net-tools
   - openssh-server
+  - needrestart
 
 # Paquets spécifiques Debian
 debian_packages:
