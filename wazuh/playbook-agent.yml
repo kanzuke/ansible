@@ -18,6 +18,7 @@
       - AlmaLinux
       - Fedora
       - Mageia
+      - db
     deb_distros:
       - Debian
       - Ubuntu
