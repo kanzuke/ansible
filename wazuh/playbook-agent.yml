@@ -1,6 +1,7 @@
 ---
 - name: Installation et configuration de l'agent Wazuh
-  hosts: all
+  hosts: localhost
+  connection: local
   become: true
 
   vars_prompt:
