@@ -5,4 +5,56 @@
   become: true
   gather_facts: true
   roles:
-    - crowdsec
+    - ssh
+
+  pre_tasks:
+    - name: Vérification de la distribution supportée
+      ansible.builtin.fail:
+        msg: >
+          Distribution non supportée : {{ ansible_distribution }}.
+          Ce playbook supporte uniquement Debian et AlmaLinux/RHEL.
+      when:
+        - ansible_distribution not in ['Debian', 'Ubuntu', 'AlmaLinux', 'Rocky', 'RedHat', 'CentOS']
+
+  # ────────────────────────────────────────────────
+  # BLOC : Mise à jour du système
+  # ────────────────────────────────────────────────
+    - name: "[ MISE À JOUR ] Mettre à jour le cache APT"
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+      when: ansible_os_family == "Debian"
+      tags: update
+
+    - name: "[ MISE À JOUR ] Mettre à jour tous les paquets (Debian)"
+      ansible.builtin.apt:
+        upgrade: dist
+        autoremove: true
+        autoclean: true
+      when: ansible_os_family == "Debian"
+      tags: update
+
+    - name: "[ MISE À JOUR ] Mettre à jour tous les paquets (AlmaLinux/RHEL)"
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+        update_cache: true
+      when: ansible_os_family == "RedHat"
+      tags: update
+
+    # ────────────────────────────────────────────────
+    # BLOC : Installation des paquets
+    # ────────────────────────────────────────────────
+    - name: "[ PAQUETS ] Installer les paquets communs (Debian)"
+      ansible.builtin.apt:
+        name: "{{ common_packages + debian_packages }}"
+        state: present
+      when: ansible_os_family == "Debian"
+      tags: packages
+
+    - name: "[ PAQUETS ] Installer les paquets communs (AlmaLinux/RHEL)"
+      ansible.builtin.dnf:
+        name: "{{ common_packages + rhel_packages }}"
+        state: present
+      when: ansible_os_family == "RedHat"
+      tags: packages
