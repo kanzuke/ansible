@@ -13,6 +13,7 @@
   vars:
     wazuh_version: "4.14.11-1"
     wazuh_manager_port: "1514"
+    wazuh_enrollment_port: "1515"
     rpm_distros:
       - RedHat
       - CentOS
@@ -67,6 +68,19 @@
         chain: OUTPUT
         protocol: tcp
         destination_port: "{{ wazuh_manager_port }}"
+        destination: "{{ wazuh_manager_input }}"
+        ctstate:
+          - NEW
+          - ESTABLISHED
+        jump: ACCEPT
+        comment: "Agent Wazuh -> Manager"
+      when: iptables_check.rc == 0
+
+      - name: Règle iptables pour l'enrollement sur serveur Wazuh
+      ansible.builtin.iptables:
+        chain: OUTPUT
+        protocol: tcp
+        destination_port: "{{ wazuh_enrollment_port }}"
         destination: "{{ wazuh_manager_input }}"
         ctstate:
           - NEW
