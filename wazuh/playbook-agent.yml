@@ -76,7 +76,7 @@
         comment: "Agent Wazuh -> Manager"
       when: iptables_check.rc == 0
 
-      - name: Règle iptables pour l'enrollement sur serveur Wazuh
+    - name: Règle iptables pour l'enrollement sur serveur Wazuh
       ansible.builtin.iptables:
         chain: OUTPUT
         protocol: tcp
@@ -86,7 +86,7 @@
           - NEW
           - ESTABLISHED
         jump: ACCEPT
-        comment: "Agent Wazuh -> Manager"
+        comment: "Agent Wazuh -> Enrollment"
       when: iptables_check.rc == 0
 
     - name: Persistance des règles iptables (RPM / Mageia)
