@@ -54,17 +54,41 @@
 
 
 
-# --- Règles de firewall ---
+# --- Firewall : iptables ---
 
-    - name: Ouverture du port vers le serveur Wazuh (firewalld)
-      ansible.posix.firewalld:
-        port: "{{ wazuh_manager_port }}"
-        permanent: true
-        immediate: true
-        state: enabled
-      when: ansible_distribution in rpm_distros
+    - name: Vérification de la présence d'iptables
+      ansible.builtin.command: iptables --version
+      changed_when: false
+      failed_when: false
+      register: iptables_check
 
-    - name: Ouverture du port vers le serveur Wazuh (ufw)
+    - name: Règle iptables pour le serveur Wazuh
+      ansible.builtin.iptables:
+        chain: OUTPUT
+        protocol: tcp
+        destination_port: "{{ wazuh_manager_port }}"
+        destination: "{{ wazuh_manager_input }}"
+        ctstate:
+          - NEW
+          - ESTABLISHED
+        jump: ACCEPT
+        comment: "Agent Wazuh -> Manager"
+      when: iptables_check.rc == 0
+
+    - name: Sauvegarde persistante des règles (iptables-services sur RPM)
+      ansible.builtin.command: service iptables save
+      when:
+        - iptables_check.rc == 0
+        - ansible_distribution in rpm_distros
+      changed_when: true
+
+    - name: Sauvegarde persistante des règles (netfilter-persistent sur DEB)
+      ansible.builtin.command: netfilter-persistent save
+      when:
+        - iptables_check.rc == 0
+        - ansible_distribution in deb_distros
+      failed_when: false
+      changed_when: true
       community.general.ufw:
         rule: allow
         port: "{{ wazuh_manager_port.split('/')[0] }}"
