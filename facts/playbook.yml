@@ -1,0 +1,11 @@
+---
+- name: Display ansible facts
+  hosts: localhost
+  connection: local
+  become: true
+  gather_facts: true
+
+  pre_tasks:
+    - name: Print all available facts
+      ansible.builtin.debug:
+        var: ansible_facts
