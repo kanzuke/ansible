@@ -40,7 +40,7 @@ common_packages:
 # Paquets spécifiques Debian
 debian_packages:
   - dnsutils
-  - unattented-upgrades
+  - unattended-upgrades
 
 # Paquets spécifiques AlmaLinux/RHEL
 rhel_packages:
