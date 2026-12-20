@@ -89,8 +89,3 @@
         - ansible_distribution in deb_distros
       failed_when: false
       changed_when: true
-      community.general.ufw:
-        rule: allow
-        port: "{{ wazuh_manager_port.split('/')[0] }}"
-        proto: tcp
-      when: ansible_distribution in deb_distros
