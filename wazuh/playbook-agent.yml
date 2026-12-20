@@ -75,17 +75,22 @@
         comment: "Agent Wazuh -> Manager"
       when: iptables_check.rc == 0
 
-    - name: Sauvegarde persistante des règles (iptables-services sur RPM)
-      ansible.builtin.command: service iptables save
+    - name: Persistance des règles iptables (RPM / Mageia)
+      ansible.builtin.shell: |
+        mkdir -p /etc/sysconfig && iptables-save > /etc/sysconfig/iptables
+      args:
+        executable: /bin/bash
       when:
         - iptables_check.rc == 0
         - ansible_distribution in rpm_distros
       changed_when: true
 
-    - name: Sauvegarde persistante des règles (netfilter-persistent sur DEB)
-      ansible.builtin.command: netfilter-persistent save
+    - name: Persistance des règles iptables (Debian / Ubuntu)
+      ansible.builtin.shell: |
+        mkdir -p /etc/iptables && iptables-save > /etc/iptables/rules.v4
+      args:
+        executable: /bin/bash
       when:
         - iptables_check.rc == 0
         - ansible_distribution in deb_distros
-      failed_when: false
       changed_when: true
