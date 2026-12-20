@@ -173,7 +173,7 @@
     # ────────────────────────────────────────────────
     # BLOC : Sécurité de base
     # ────────────────────────────────────────────────
-    - name: "[ SECURITE ] Configurer le timeout SSH (10 min)"
+    - name: "[ SECUSECURITYRITE ] Configure SSH timeout (10 min)"
       ansible.builtin.blockinfile:
         path: /etc/ssh/sshd_config
         marker: "# {mark} ANSIBLE MANAGED - TIMEOUT"
@@ -183,7 +183,7 @@
       notify: Restart SSH
       tags: security
 
-    - name: "[ SECURITE ] Désactiver l'authentification par mot de passe root"
+    - name: "[ SECURITY ] Disable root authentication with password"
       ansible.builtin.lineinfile:
         path: /etc/ssh/sshd_config
         regexp: '^#?PermitRootLogin'
@@ -191,6 +191,35 @@
         state: present
       notify: Restart SSH
       tags: security
+
+    - name: "[ SECURITY ] Disable empty password"
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PermitEmptyPasswords'
+        line: 'PermitEmptyPasswords no'
+        state: present
+      notify: Restart SSH
+      tags: security
+
+    - name: "[ SECURITY ] Disable X11 forwarding"
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?X11Forwarding'
+        line: 'X11Forwarding
+        state: present
+      notify: Restart SSH
+      tags: security
+
+    - name: "[ SECURITY ] Disable TCP forwarding"
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?AllowTcpForwarding'
+        line: 'AllowTcpForwarding no'
+        state: present
+      notify: Restart SSH
+      tags: security
+
+
 
     # ────────────────────────────────────────────────
     # BLOC : Vérification finale

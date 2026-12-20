@@ -1,26 +1,26 @@
 ---
 # Bannière SSH
 ssh_banner_text: | 
-  ╔══════════════════════════════════════════════════════════════╗
-  ║                                                              ║
-  ║              ██╗    ██╗██╗██████╗ ██████╗ ██████╗            ║
-  ║              ██║    ██║██║██╔══██╗╚════██╗██╔══██╗           ║
-  ║              ██║ █╗ ██║██║██████╔╝ █████╔╝██║  ██║           ║
-  ║              ██║███╗██║██║██╔══██╗ ╚═══██╗██║  ██║           ║
-  ║              ╚███╔███╔╝██║██║  ██║██████╔╝██████╔╝           ║
-  ║               ╚══╝╚══╝ ╚═╝╚═╝  ╚═╝╚═════╝ ╚═════╝            ║
-  ║                                                              ║
-  ║                     AUTHORIZED USERS ONLY                    ║
-  ║                                                              ║
-  ║         This computer system is for authorized users only.   ║
-  ║    Unauthorized access or attempted access, and any activity ║
-  ║        on this system, may be monitored and may result in    ║
-  ║                prosecution under applicable law.             ║
-  ║                                                              ║
-  ║        If you are not authorized to access this system,      ║
-  ║                        disconnect now.                       ║
-  ║                                                              ║
-  ╚══════════════════════════════════════════════════════════════╝
+  ╔═════════════════════════════════════════════════════════════╗
+  ║                                                             ║
+  ║            ██╗    ██╗██╗██████╗ ██████╗ ██████╗             ║
+  ║            ██║    ██║██║██╔══██╗╚════██╗██╔══██╗            ║
+  ║            ██║ █╗ ██║██║██████╔╝ █████╔╝██║  ██║            ║
+  ║            ██║███╗██║██║██╔══██╗ ╚═══██╗██║  ██║            ║
+  ║            ╚███╔███╔╝██║██║  ██║██████╔╝██████╔╝            ║
+  ║             ╚══╝╚══╝ ╚═╝╚═╝  ╚═╝╚═════╝ ╚═════╝             ║
+  ║                                                             ║
+  ║                   AUTHORIZED USERS ONLY                     ║
+  ║                                                             ║
+  ║       This computer system is for authorized users only.    ║
+  ║  Unauthorized access or attempted access, and any activity  ║
+  ║      on this system, may be monitored and may result in     ║
+  ║              prosecution under applicable law.              ║
+  ║                                                             ║
+  ║      If you are not authorized to access this system,       ║
+  ║                      disconnect now.                        ║
+  ║                                                             ║
+  ╚═════════════════════════════════════════════════════════════╝
 
 # Paquets communs aux deux distributions
 common_packages:
