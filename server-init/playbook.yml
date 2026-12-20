@@ -14,7 +14,7 @@
           Distribution non supportée : {{ ansible_distribution }}.
           Ce playbook supporte uniquement Debian et AlmaLinux/RHEL.
       when:
-        - ansible_distribution not in ['Debian', 'Ubuntu', 'AlmaLinux', 'Rocky', 'RedHat', 'CentOS']
+        - ansible_distribution not in ['Debian', 'Ubuntu', 'AlmaLinux', 'Rocky', 'RedHat', 'CentOS', 'Mageia']
 
   # ────────────────────────────────────────────────
   # BLOC : Mise à jour du système
