@@ -50,3 +50,22 @@
         name: wazuh-agent
         enabled: true
         state: started
+
+
+
+# --- Règles de firewall ---
+
+    - name: Ouverture du port vers le serveur Wazuh (firewalld)
+      ansible.posix.firewalld:
+        port: "{{ wazuh_manager_port }}"
+        permanent: true
+        immediate: true
+        state: enabled
+      when: ansible_distribution in rpm_distros
+
+    - name: Ouverture du port vers le serveur Wazuh (ufw)
+      community.general.ufw:
+        rule: allow
+        port: "{{ wazuh_manager_port.split('/')[0] }}"
+        proto: tcp
+      when: ansible_distribution in deb_distros
