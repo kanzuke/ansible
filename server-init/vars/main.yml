@@ -35,10 +35,12 @@ common_packages:
   - tree
   - unzip
   - net-tools
+  - openssh-server
 
 # Paquets spécifiques Debian
 debian_packages:
   - dnsutils
+  - unattented-upgrades
 
 # Paquets spécifiques AlmaLinux/RHEL
 rhel_packages:
