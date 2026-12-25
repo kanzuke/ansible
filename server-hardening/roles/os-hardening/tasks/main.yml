@@ -5,5 +5,7 @@
       - ansible_os_family in ['Debian', 'RedHat']
     fail_msg: "OS non supporté : {{ ansible_os_family }}"
 
-- name: Configuration firewall Debian
-  include_tasks: cron.yml
+- name: Import tasks for cron
+  ansible.builtin.import_tasks: cron.yml
+  tags: cron
+  when: os_cron_enabled | bool
