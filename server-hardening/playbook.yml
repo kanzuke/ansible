@@ -5,7 +5,7 @@
   become: true
   gather_facts: true
   roles:
-    - ssh
+    - os-hardening
 
   pre_tasks:
     - name: Vérification de la distribution supportée
